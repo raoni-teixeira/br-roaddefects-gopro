@@ -1,0 +1,38 @@
+# Parâmetros do ICM de rodovia pavimentada — DNIT, Resolução nº 6/2025-DIR,
+# Anexo I (~/Downloads/resolucao-6-2025-dir-anexo.pdf).
+# ICM = 0,70*IP + 0,30*IC                                           (Equação 1)
+# IP  = 50*P(panelas) + 30*P(remendos) + 20*P(trincamento)          (Equação 2)
+# IC  = 30*P(roçada) + 20*P(drenagem) + 25*P(sinal. vertical)
+#       + 25*P(sinal. horizontal)                                   (Equação 3)
+segment_length_m: 1000
+
+weights:
+  icm: {ip: 0.70, ic: 0.30}
+  ip: {panelas: 50, remendos: 30, trincamento: 20}
+  ic: {rocada: 30, drenagem: 20, sinalizacao_vertical: 25, sinalizacao_horizontal: 25}
+
+# Tabelas 2A e 2B: valor P por nível. Roçada não tem nível "regular" (2B).
+level_values: {bom: 0.00, regular: 0.25, ruim: 0.50, pessimo: 1.00}
+niveis_sem_regular: [rocada]
+
+# Tabela 1A — frequência por km.
+#   Panela/Remendo: sem ocorrência = bom; 1 a 2 = regular; 3 a 5 = ruim; > 5 = péssimo
+#   Trincamento (% área/km): sem = bom; < 10% = regular; 10% <= T < 50% = ruim; >= 50% = péssimo
+thresholds:
+  panelas:     {regular_ate: 2, ruim_ate: 5}             # limites inclusivos
+  remendos:    {regular_ate: 2, ruim_ate: 5}
+  trincamento: {regular_abaixo_de: 10.0, ruim_abaixo_de: 50.0}  # limites exclusivos
+
+# IC ainda não é estimado por visão. Informe os níveis do segmento (bom/regular/
+# ruim/pessimo) ou null para reportar só o IP (ICM com IC=0, marcado parcial).
+# Sinalização horizontal pode ser o nível direto ou {eixo, bordo} com
+# satisfatorio/desgastado/ausente (Tabela 1C).
+ic_levels: null
+# ex.: {rocada: bom, drenagem: bom, sinalizacao_vertical: pessimo,
+#       sinalizacao_horizontal: {eixo: ausente, bordo: ausente}}
+
+classification:  # Tabela 3 — limites superiores (exclusivos)
+  - [30, Bom]
+  - [50, Regular]
+  - [70, Ruim]
+  - [.inf, Péssimo]

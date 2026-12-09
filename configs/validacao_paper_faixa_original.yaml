@@ -1,0 +1,55 @@
+# Variante: faixa do veículo original (a usada antes da análise de erros)
+# Avaliação do ICM por km nos projetos de validação (CVAT org RDT3, proj. 43:
+# câmera frontal 1920x1080, 1 quadro a cada 5 m pelo GPS).
+espacamento_m: 5
+quadros_por_km: 200
+km_minimo_quadros: 100        # segmento final menor que isso é descartado
+
+# Faixa de contagem: borda de perto em y_perto (fração da altura); a de longe
+# sai da calibração (icm/faixa.py) para cobrir exatamente espacamento_m.
+y_perto: 0.92
+min_pares_calibracao: 25      # abaixo disso a task usa a calibração conjunta
+
+# Faixa do veículo dentro da faixa de contagem (x, y normalizados). Conferida
+# visualmente nas tasks 001-003; a norma manda filmar a faixa mais à direita.
+# ARTIGO (2026-11-09): borda esquerda deslocada para a linha central (0,00 -> 0,22 embaixo,
+# 0,30 -> 0,40 em cima). DECISÃO POSTERIOR: tomada após a análise de erros do teste
+# (a original pegava a pista contrária, que a anotação do proj. 43 não marca);
+# o vídeo de desenvolvimento (001) aponta o mesmo. Reportar também com a original
+# (configs/validacao_paper_faixa_original.yaml).
+faixa_veiculo: [[0.00, 0.92], [0.30, 0.43], [0.72, 0.43], [1.00, 0.92]]
+
+# Limiares do ensemble do artigo (N=8000), escolhidos na validação, nunca no teste
+conf: {panela: 0.19, trinca: 1.01, remendo: 0.21}   # limiar de F1 na val_1000 do artigo (paper/ensemble.json); trinca vem da segmentação
+
+# Rótulos da anotação (CVAT) -> classe
+rotulos:
+  buraco: panela
+  remendo: remendo
+  Trincas: trinca
+  Couro de jacare: trinca
+
+# km com quadros quase iguais a quadros de treino (checa_sobreposicao, <= 45 bits)
+km_sobreposicao:
+  - [RDT3_NORTE_frontal_5m_004_of_010, 0]
+  - [RDT3_NORTE_frontal_5m_004_of_010, 2]
+  - [RDT3_NORTE_frontal_5m_007_of_010, 0]
+  - [RDT3_NORTE_frontal_5m_007_of_010, 3]
+  - [RDT3_NORTE_frontal_5m_010_of_010, 5]
+# task usada para escolher a regra de confirmação (não entra no teste limpo)
+tasks_dev: [RDT3_NORTE_frontal_5m_001_of_010]
+
+# Regra de contagem do modelo final. A confirmação em 2 quadros (o objeto tem de
+# aparecer 5 m antes onde a geometria prevê) só vale para panela.
+# ATENÇÃO: escolhida em 2026-10-08 DEPOIS de ver o teste (proj. 43): a
+# confirmação derrubava o recall de remendo. Reportar como tal.
+# ARTIGO: com o ensemble da base compacta, a confirmação apaga as panelas verdadeiras;
+# no vídeo de desenvolvimento (001) a contagem sem confirmação é exata (0,4 = 0,4/km).
+# Escolhida no dev, sem confirmação para nenhuma classe.
+confirmacao: {panela: false, remendo: false}
+
+# Piso de área trincada do MODELO (% por km): abaixo disso conta como "sem
+# trincamento". Definido em 2026-10-08 pelo ruído de fundo da segmentação em
+# quadros SEM trinca de outras gravações (val+teste de data/yolo_trinca, 249
+# quadros): p95 de km simulados de 200 quadros = 0,63%. Não usa o proj. 43.
+trinca_area_minima_pct: 1.65   # p95 recalculado p/ seg_2000 (scripts/piso_trinca.py)

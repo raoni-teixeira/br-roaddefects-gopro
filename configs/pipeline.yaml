@@ -1,0 +1,27 @@
+# Parâmetros de inferência em vídeo GoPro
+fps: 10                 # frames/s processados (o vídeo é subamostrado)
+imgsz: 1280
+conf: {panela: 0.35, trinca: 0.30}
+tracker: bytetrack.yaml
+
+# Região de interesse: polígono (coordenadas normalizadas x,y) cobrindo o
+# pavimento à frente do veículo. Só detecções com centro dentro dela contam.
+# CALIBRAR para a posição da câmera (ver scripts/calibrate_roi.py).
+roi: [[0.05, 1.0], [0.38, 0.58], [0.62, 0.58], [0.95, 1.0]]
+
+# Trincamento: % da área do ROI coberta por caixas de trinca, medida em um
+# frame a cada `crack_step_m` metros (evita contar o mesmo trecho 2x).
+crack_step_m: 10
+
+# Panelas: cada track do rastreador conta 1 vez se tiver >= min_hits frames
+pothole_min_hits: 2
+
+# Veículo parado (m/s): frames abaixo disso são ignorados
+min_speed: 1.0
+
+# Remendos: contados por track (como panelas). Remendo com extensão > 20 m é
+# recapeamento: sai da contagem do ICM e é registrado à parte. Extensão =
+# distância (GPS) percorrida enquanto a caixa toca a borda inferior do quadro
+# (o remendo está passando sob o veículo), não a duração total do track.
+remendo_max_extensao_m: 20
+remendo_borda_inferior: 0.95   # fração da altura a partir da qual a caixa "toca" a borda

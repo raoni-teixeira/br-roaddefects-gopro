@@ -1,0 +1,17 @@
+# Versions used in the papers
+ultralytics==8.4.166
+rfdetr==1.11.0
+ensemble-boxes
+supervision
+numpy
+opencv-python-headless
+pillow
+pandas
+pyyaml
+tqdm
+matplotlib
+scikit-learn
+requests
+python-dotenv
+# only for scripts/classifica_urbano_dib.py (CLIP zero-shot)
+transformers

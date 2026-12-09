@@ -1,0 +1,22 @@
+# Classes unificadas do detector (ordem = id YOLO).
+# O ICM (DNIT) usa apenas panelas, remendos e % de área trincada, por isso as
+# trincas de todos os tipos são agrupadas em uma única classe.
+names:
+  0: panela
+  1: trinca
+
+# Mapeamento de rótulos de cada fonte -> nome unificado (null = descartar)
+sources:
+  rdd2022:             # ids da versão Kaggle aliabdelmenam/rdd-2022 (YOLO)
+    0: trinca          # D00 trinca longitudinal
+    1: trinca          # D10 trinca transversal
+    2: trinca          # D20 couro de jacaré
+    3: null            # D43/D44/D50 faixa apagada, faixa de pedestre, bueiro
+    4: panela          # D40
+  mendeley:
+    POTHOLE: panela
+    CRACK: trinca
+  cvat:
+    buraco: panela
+    desgaste: null
+    trincamento: trinca

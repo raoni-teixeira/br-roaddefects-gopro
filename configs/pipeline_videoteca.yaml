@@ -1,0 +1,20 @@
+# Vídeos da videoteca DNIT (854x480, câmera mais alta, horizonte em ~0.3)
+fps: 10                 # frames/s processados (o vídeo é subamostrado)
+imgsz: 1280
+conf: {panela: 0.35, trinca: 0.30}
+tracker: bytetrack.yaml
+
+# Região de interesse: polígono (coordenadas normalizadas x,y) cobrindo o
+# pavimento à frente do veículo. Só detecções com centro dentro dela contam.
+# CALIBRAR para a posição da câmera (ver scripts/calibrate_roi.py).
+roi: [[0.03, 1.0], [0.40, 0.45], [0.60, 0.45], [0.97, 1.0]]
+
+# Trincamento: % da área do ROI coberta por caixas de trinca, medida em um
+# frame a cada `crack_step_m` metros (evita contar o mesmo trecho 2x).
+crack_step_m: 10
+
+# Panelas: cada track do rastreador conta 1 vez se tiver >= min_hits frames
+pothole_min_hits: 2
+
+# Veículo parado (m/s): frames abaixo disso são ignorados
+min_speed: 1.0

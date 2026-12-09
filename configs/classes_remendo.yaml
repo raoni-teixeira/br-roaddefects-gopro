@@ -1,0 +1,15 @@
+# Detector separado de remendo (o RDD, o Mendeley e a task 646 não têm remendo
+# anotado; juntar as classes ensinaria que remendo é fundo).
+names:
+  0: remendo
+
+sources:
+  cvat_remendo:        # CVAT projeto 42 (datasets_pavimento), tasks 685-690
+    remendo: remendo
+    buraco: null
+    Trincas: null
+    Couro de jacare: null
+  cvat_trip08:         # CVAT RDT3 task 640 (trip08 GX010704): só imagens, sem remendo anotado
+    trincamento: null
+    buraco: null
+    desgaste: null
