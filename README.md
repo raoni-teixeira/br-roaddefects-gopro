@@ -1,17 +1,16 @@
 # BR-RoadDefects-GoPro: code
 
-Code for two papers on automatic pavement condition scoring from action-camera
-video on Brazilian highways:
+Code for the BR-RoadDefects-GoPro dataset and for the paper on automatic pavement
+condition scoring from action-camera video on Brazilian highways:
 
-- **Dataset descriptor** (submitted to *Scientific Data*): *A dataset of annotated
-  action-camera images of potholes, patches and cracking on Brazilian highways.*
-- **Method paper** (submitted to *Transportation Research Record*): *How Much
-  Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera
-  Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index.*
+- *How Much Annotation Does Automatic Road Condition Scoring Need? A Compact
+  Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance
+  Condition Index.* Preprint, [arXiv:2612.18544](https://arxiv.org/abs/2612.18544)
+  (submitted to *Transportation Research Record*).
 
 The dataset itself (8,000 training images, 1,000 validation images and the
-6,907-image test set, with COCO and YOLO annotations) is published on Zenodo
-under CC BY 4.0. This repository contains the code used to build it, train and
+6,907-image test set, with COCO and YOLO annotations) is published on
+[Zenodo](https://zenodo.org/records/24990106) under CC BY 4.0. This repository contains the code used to build it, train and
 evaluate the models, and compute the Maintenance Condition Index (ICM, DNIT
 Resolution 6/2025-DIR) per kilometer. It is research code by the authors and
 is not the software operated by the highway concession.
@@ -31,9 +30,9 @@ Code comments and docstrings are in Portuguese.
 | `configs/` | Classes, ICM thresholds, counting-band and lane-mask settings |
 | `tests/` | Tests of the ICM computation against the resolution |
 
-### Scripts, by paper section
+### Scripts, by purpose
 
-**Dataset construction (Scientific Data)**
+**Dataset construction**
 - `build_dataset_paper.py`: split by recording (75/10/15), nested training subsets
 - `checa_sobreposicao.py`: near-duplicate removal (difference hash)
 - `exporta_dataset_dib.py`, `finaliza_dib.py`: export of the public package (COCO + YOLO)
@@ -76,6 +75,22 @@ results to `runs/`.
 python dataset_tools/evaluate.py --labels data/dib/BR-RoadDefects-GoPro-v1/labels/test \
     --preds my_predictions/ \
     [--val-labels .../labels/val --val-preds my_val_predictions/]
+```
+
+## Citation (required)
+
+Any work that uses this dataset must cite the following paper:
+
+```bibtex
+@misc{debel2026annotation,
+  title         = {How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index},
+  author        = {De Bel, Régis Désiré Philippe and Baptista, Paulo Eduardo Palma and Tormin Filho, Rheno Batista and dos Santos, Kethelen Amanda da Silva and de Medeiros, Victor Israel Anchieta and Santos, Mateus Reis and de Moraes, Josiel Loureiro and da Silva, Ruan Louzada Saturnino and Ferreira, Steferson Ryan Venâncio Barbosa and Teixeira, Raoni Florentino da Silva},
+  year          = {2026},
+  eprint        = {2612.18544},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.18544}
+}
 ```
 
 ## License

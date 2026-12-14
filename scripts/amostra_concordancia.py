@@ -1,4 +1,4 @@
-"""Amostra cega para concordância entre anotadores (Scientific Data / TRR).
+"""Amostra cega para concordância entre anotadores.
 
 300 frames do teste do pacote público: 100 com panela,
 100 com remendo e sem panela, 100 sem nenhum dos dois; no máximo 16 por gravação.
