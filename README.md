@@ -1,5 +1,8 @@
 # BR-RoadDefects-GoPro: code
 
+[![Dataset DOI](https://img.shields.io/badge/dataset-10.5281%2Fzenodo.24990106-blue)](https://doi.org/10.5281/zenodo.24990106)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.18544-b31b1b)](https://arxiv.org/abs/2612.18544)
+
 Code for the BR-RoadDefects-GoPro dataset and for the paper on automatic pavement
 condition scoring from action-camera video on Brazilian highways:
 
@@ -8,9 +11,10 @@ condition scoring from action-camera video on Brazilian highways:
   Condition Index.* Preprint, [arXiv:2612.18544](https://arxiv.org/abs/2612.18544)
   (submitted to *Transportation Research Record*).
 
-The dataset itself (8,000 training images, 1,000 validation images and the
-6,907-image test set, with COCO and YOLO annotations) is published on
-[Zenodo](https://zenodo.org/records/24990106) under CC BY 4.0. This repository contains the code used to build it, train and
+The dataset itself (7,998 training images, 1,000 validation images and the
+6,907-image test set, with COCO and YOLO annotations) is published on Zenodo
+under CC BY 4.0: [doi.org/10.5281/zenodo.24990106](https://doi.org/10.5281/zenodo.24990106).
+This repository contains the code used to build it, train and
 evaluate the models, and compute the Maintenance Condition Index (ICM, DNIT
 Resolution 6/2025-DIR) per kilometer. It is research code by the authors and
 is not the software operated by the highway concession.
@@ -66,8 +70,9 @@ python3 -m venv .venv
 .venv/bin/python -m pytest tests   # optional, needs pytest
 ```
 
-Scripts expect the dataset under `data/dib/BR-RoadDefects-GoPro-v1/` and write
-results to `runs/`.
+Download the dataset from [Zenodo](https://doi.org/10.5281/zenodo.24990106) (about
+9.7 GB) and unzip the archives into `data/dib/BR-RoadDefects-GoPro-v1/`, where the
+scripts expect it. Results are written to `runs/`.
 
 ## Evaluating your own detector on the dataset
 
@@ -83,8 +88,8 @@ Any work that uses this dataset must cite the following paper:
 
 ```bibtex
 @misc{debel2026annotation,
-  title         = {How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index},
-  author        = {De Bel, Régis Désiré Philippe and Baptista, Paulo Eduardo Palma and Tormin Filho, Rheno Batista and dos Santos, Kethelen Amanda da Silva and de Medeiros, Victor Israel Anchieta and Santos, Mateus Reis and de Moraes, Josiel Loureiro and da Silva, Ruan Louzada Saturnino and Ferreira, Steferson Ryan Venâncio Barbosa and Teixeira, Raoni Florentino da Silva},
+  title         = {How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the {B}razilian Maintenance Condition Index},
+  author        = {{De Bel}, Régis Désiré Philippe and Baptista, Paulo Eduardo Palma and {Tormin Filho}, Rheno Batista and {dos Santos}, Kethelen Amanda da Silva and {de Medeiros}, Victor Israel Anchieta and Santos, Mateus Reis and {de Moraes}, Josiel Loureiro and {da Silva}, Ruan Louzada Saturnino and Ferreira, Steferson Ryan Venâncio Barbosa and Teixeira, Raoni Florentino da Silva},
   year          = {2026},
   eprint        = {2612.18544},
   archivePrefix = {arXiv},
@@ -92,6 +97,8 @@ Any work that uses this dataset must cite the following paper:
   url           = {https://arxiv.org/abs/2612.18544}
 }
 ```
+
+Dataset DOI: https://doi.org/10.5281/zenodo.24990106
 
 ## License
 

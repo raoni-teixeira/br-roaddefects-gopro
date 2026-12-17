@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code or the dataset, please cite the paper below."
+title: "BR-RoadDefects-GoPro: code"
+type: software
+authors:
+  - family-names: "Teixeira"
+    given-names: "Raoni Florentino da Silva"
+    orcid: "https://orcid.org/0000-0002-9851-6018"
+repository-code: "https://github.com/raoni-teixeira/br-roaddefects-gopro"
+license: MIT
+preferred-citation:
+  type: article
+  title: "How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index"
+  authors:
+    - family-names: "De Bel"
+      given-names: "Régis Désiré Philippe"
+    - family-names: "Baptista"
+      given-names: "Paulo Eduardo Palma"
+    - family-names: "Tormin Filho"
+      given-names: "Rheno Batista"
+    - family-names: "dos Santos"
+      given-names: "Kethelen Amanda da Silva"
+    - family-names: "de Medeiros"
+      given-names: "Victor Israel Anchieta"
+    - family-names: "Santos"
+      given-names: "Mateus Reis"
+    - family-names: "de Moraes"
+      given-names: "Josiel Loureiro"
+    - family-names: "da Silva"
+      given-names: "Ruan Louzada Saturnino"
+    - family-names: "Ferreira"
+      given-names: "Steferson Ryan Venâncio Barbosa"
+    - family-names: "Teixeira"
+      given-names: "Raoni Florentino da Silva"
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.18544"
+  doi: "10.48550/arXiv.2612.18544"
+  url: "https://arxiv.org/abs/2612.18544"
